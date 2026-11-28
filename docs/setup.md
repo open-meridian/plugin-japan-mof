@@ -26,7 +26,7 @@ On the deployment's **Data sources** page (deployment admins), for
 
 ## The record
 
-The curve is about a record named by a code at `mof`: `mof:JGB Interest
-Rate`. The platform does not seed it yet, and the plugin never makes one:
-the Datasets page's Records tab shows it as not held, and its values wait
-until your deployment holds it.
+The curve is about a record named by a code at `mof`: `mof:JGB Interest Rate`.
+The plugin never makes one: while your deployment does not hold one, the
+Datasets page's Records tab shows it as not held, and its values wait until
+your deployment holds it.
