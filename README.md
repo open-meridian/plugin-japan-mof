@@ -1,31 +1,29 @@
 # meridian-japan-mof
 
-Japan's Ministry of Finance's JGB interest rates for
-[Open Meridian](https://open-meridian.com): an Open Meridian plugin that puts
-the Japanese Government Bonds' interest rates on a constant maturity basis,
-1 to 40 years, into a deployment's lake. It reads the Ministry's interest
-rate files and holds the `data` role, a data plugin. This is release 0.1.0,
-a draft for the product owner. How to set it up and use it is in
-[docs/](docs/README.md).
+Japan's Ministry of Finance's JGB interest rates for [Open
+Meridian](https://open-meridian.com): an Open Meridian plugin that puts the
+Japanese Government Bonds' interest rates on a constant maturity basis, 1 to
+40 years, into a deployment's lake. It reads the Ministry's interest rate
+files and holds the `data` role, a data plugin. This is release 0.1.0. How to
+set it up and use it is in [docs/](docs/README.md).
 
 It is built on the SDK it pins, `open-meridian==0.37.1` (contract 30).
 
 ## What it records
 
-- **`<instance>:mof_curves`** (pushed as published, and pulled): each
-  business day's JGB interest rates at 1 to 10, 15, 20, 25, 30 and 40
-  years, each a `par_yield` at its tenor on one curve record, in per cent as
-  the Ministry writes them. Semiannual compounding, as the Ministry states
-  it; NL/365 is the plugin's statement, since the Ministry states no day
-  count. The current month is read every hour; a day before it from the
-  history since 1974, when the lake wants it.
+- **`<instance>:mof_curves`** (pushed as published, and pulled): each business
+  day's JGB interest rates at 1 to 10, 15, 20, 25, 30 and 40 years, each a
+  `par_yield` at its tenor on one curve record, in per cent as the Ministry
+  writes them. Semiannual compounding, as the Ministry states it; NL/365 is
+  the plugin's statement, since the Ministry states no day count. The current
+  month is read every hour; a day before it from the history since 1974, when
+  the lake wants it.
 - **The record:** the curve is asked of the deployment by its code at `mof`
-  (`mof:JGB Interest Rate`); the platform seeds none yet, so it is reported
+  (`mof:JGB Interest Rate`); until the deployment holds it, it is reported
   missing, never minted, and its rates wait.
-- **Not presented:** forward rates and curve parameters (ruling 131: derived
-  later from the points). No published time is recorded: the Ministry
-  releases the rates at 9:30 the next business day and states no time on a
-  value.
+- **Not presented:** forward rates and curve parameters (derived later from
+  the points). No published time is recorded: the Ministry releases the rates
+  at 9:30 the next business day and states no time on a value.
 
 ## Deploying it
 
